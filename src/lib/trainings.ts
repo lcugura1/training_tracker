@@ -10,6 +10,7 @@ export const TRAINING_TYPES = [
   "trcanje",
   "plivanje",
   "boks",
+  "ket",
   "fullbody",
 ] as const;
 
@@ -27,9 +28,9 @@ interface TrainingMeta {
 
 /*
  * Boje prate TAG_COLORS iz dizajna (design_handoff_evidencija/SPEC.md). Dizajn
- * poznaje šest oznaka, a mi imamo jedanaest tipova — Core, Full body, Boks,
+ * poznaje šest oznaka, a mi imamo dvanaest tipova — Core, Full body, Boks,
  * Trčanje i Plivanje dobili su nove boje iz iste obitelji (cijan, žuta,
- * srebrna, koral, indigo). Kalendar ne koristi boje: tamo tip dana nosi emoji.
+ * srebrna, koral, indigo), a Ket smeđu (Tailwind amber-700). Kalendar ne koristi boje: tamo tip dana nosi emoji.
  * Trčanje ima 👟 jer 🏃 već nosi Kardio, a dani se razlikuju samo po emojiju.
  */
 export const TRAINING_META: Record<TrainingType, TrainingMeta> = {
@@ -43,6 +44,7 @@ export const TRAINING_META: Record<TrainingType, TrainingMeta> = {
   trcanje:  { label: "Trčanje",   emoji: "👟", color: "#FF5C4D" },
   plivanje: { label: "Plivanje",  emoji: "🏊", color: "#7C8CFF" },
   boks:     { label: "Boks",      emoji: "🥊", color: "#C7C7CC" },
+  ket:      { label: "Ket",       emoji: "🐴", color: "#B45309" },
   fullbody: { label: "Full body", emoji: "🏋️", color: "#FFD84D" },
 };
 

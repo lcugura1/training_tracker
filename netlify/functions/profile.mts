@@ -18,6 +18,7 @@ const TRAINING_TYPES = [
   "trcanje",
   "plivanje",
   "boks",
+  "ket",
   "fullbody",
 ] as const;
 
