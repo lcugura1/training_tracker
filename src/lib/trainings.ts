@@ -6,7 +6,11 @@ export const TRAINING_TYPES = [
   "prsa",
   "ramena",
   "core",
-  "kardio",
+  "push",
+  "pull",
+  "upper",
+  "cali_prsa",
+  "cali_leda",
   "trcanje",
   "plivanje",
   "boks",
@@ -28,24 +32,30 @@ interface TrainingMeta {
 
 /*
  * Boje prate TAG_COLORS iz dizajna (design_handoff_evidencija/SPEC.md). Dizajn
- * poznaje šest oznaka, a mi imamo dvanaest tipova — Core, Full body, Boks,
- * Trčanje i Plivanje dobili su nove boje iz iste obitelji (cijan, žuta,
- * srebrna, koral, indigo), a Ket smeđu (Tailwind amber-700). Kalendar ne koristi boje: tamo tip dana nosi emoji.
- * Trčanje ima 👟 jer 🏃 već nosi Kardio, a dani se razlikuju samo po emojiju.
+ * poznaje šest oznaka, a mi imamo šesnaest tipova — ostali su dobili boje iz
+ * Tailwind palete. Kalendar ne koristi boje: tamo tip dana nosi emoji, pa
+ * svaki tip mora imati svoj.
+ *
+ * Push, Pull i Upper su cijeli gym treninzi (push = ruke, prsa, ramena; pull =
+ * ruke, leđa, ramena), a Cali prsa i Cali leđa calisthenics na šipkama.
  */
 export const TRAINING_META: Record<TrainingType, TrainingMeta> = {
-  ruke:     { label: "Ruke",      emoji: "💪", color: "#FF6B8A" },
-  noge:     { label: "Noge",      emoji: "🦵", color: "#FF9F45" },
-  leda:     { label: "Leđa",      emoji: "🪽", color: "#4DA3FF" },
-  prsa:     { label: "Prsa",      emoji: "🛡️", color: "#C5F23D" },
-  ramena:   { label: "Ramena",    emoji: "🪨", color: "#B57BFF" },
-  core:     { label: "Core",      emoji: "🧱", color: "#4DD4E6" },
-  kardio:   { label: "Kardio",    emoji: "🏃", color: "#3DDC97" },
-  trcanje:  { label: "Trčanje",   emoji: "👟", color: "#FF5C4D" },
-  plivanje: { label: "Plivanje",  emoji: "🏊", color: "#7C8CFF" },
-  boks:     { label: "Boks",      emoji: "🥊", color: "#C7C7CC" },
-  ket:      { label: "Ket",       emoji: "🐴", color: "#B45309" },
-  fullbody: { label: "Full body", emoji: "🏋️", color: "#FFD84D" },
+  ruke:      { label: "Ruke",      emoji: "💪", color: "#FF6B8A" },
+  noge:      { label: "Noge",      emoji: "🦵", color: "#FF9F45" },
+  leda:      { label: "Leđa",      emoji: "🪽", color: "#4DA3FF" },
+  prsa:      { label: "Prsa",      emoji: "🛡️", color: "#C5F23D" },
+  ramena:    { label: "Ramena",    emoji: "🪨", color: "#B57BFF" },
+  core:      { label: "Core",      emoji: "🧱", color: "#4DD4E6" },
+  push:      { label: "Push",      emoji: "🫸", color: "#34D399" },
+  pull:      { label: "Pull",      emoji: "🪢", color: "#7DD3FC" },
+  upper:     { label: "Upper",     emoji: "🦾", color: "#E879F9" },
+  cali_prsa: { label: "Cali prsa", emoji: "🤸", color: "#BE123C" },
+  cali_leda: { label: "Cali leđa", emoji: "🧗", color: "#A8A29E" },
+  trcanje:   { label: "Trčanje",   emoji: "👟", color: "#FF5C4D" },
+  plivanje:  { label: "Plivanje",  emoji: "🏊", color: "#7C8CFF" },
+  boks:      { label: "Boks",      emoji: "🥊", color: "#C7C7CC" },
+  ket:       { label: "Ket",       emoji: "🐴", color: "#B45309" },
+  fullbody:  { label: "Full body", emoji: "🏋️", color: "#FFD84D" },
 };
 
 /**

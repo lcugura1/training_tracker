@@ -14,7 +14,11 @@ const TRAINING_TYPES = [
   "prsa",
   "ramena",
   "core",
-  "kardio",
+  "push",
+  "pull",
+  "upper",
+  "cali_prsa",
+  "cali_leda",
   "trcanje",
   "plivanje",
   "boks",
@@ -138,7 +142,12 @@ function normalizeEntries(
 ): Record<string, TrainingType[]> {
   const out: Record<string, TrainingType[]> = {};
   for (const [date, value] of Object.entries(entries)) {
-    out[date] = Array.isArray(value) ? value : [value];
+    // Tip koji je u međuvremenu ukinut (npr. Kardio) klijent ne zna nacrtati.
+    // Ostaje u blobu, samo se ne šalje van.
+    const types = (Array.isArray(value) ? value : [value]).filter((t) =>
+      (TRAINING_TYPES as readonly string[]).includes(t),
+    );
+    if (types.length > 0) out[date] = types;
   }
   return out;
 }

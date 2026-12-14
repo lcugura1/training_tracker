@@ -152,3 +152,6 @@ dist-ssr
 
 # Netlify dev artefakt
 deno.lock
+
+# Osobna povijest treninga za scripts/import-history.mjs
+scripts/history-*.txt
